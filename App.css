@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --background-color: white;
+  --text-color: black;
+  --elements-color: white;
+  margin: 0;
+  font-family: Nunito, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+main,
+header {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+main.dark,
+header.dark {
+  --background-color: hsl(207, 26%, 17%);
+  --text-color: white;
+  --elements-color: hsl(209, 23%, 22%);
+}
+
+main {
+  padding: 24px;
+  min-height: calc(100vh - 73px);
+}
+
+a {
+  text-decoration-line: none;
+  color: inherit;
+}
+
+.title {
+  font-weight: 800;
+}
+
+.header-container {
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  padding-inline: 24px;
+  position: sticky;
+  top: 0;
+  background-color: var(--elements-color);
+  z-index: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.title {
+  font-weight: 800;
+}
+
+.theme-changer {
+  cursor: pointer;
+}
+
+.countries-container {
+  max-width: 1200px;
+  margin-top: 16px;
+  /* display: flex; */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 32px;
+  margin-inline: auto;
+}
+
+.country-card {
+  /* border: 3px solid red; */
+  display: inline-block;
+  width: 250px;
+  /* height: 330px; */
+  border-radius: 8px;
+  padding-bottom: 18px;
+  overflow: hidden; /*because img was overflowing due to its box shape*/
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.2);
+  margin-block: 24px;
+  transition: all 0.25s ease-in-out;
+  background-color: var(--elements-color);
+}
+
+.country-card:hover {
+  cursor: pointer;
+  transform: scale(1.05);
+  box-shadow: 0px 0px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card-text {
+  padding-inline: 16px;
+}
+
+.card-text p {
+  margin-block: 8px;
+}
+
+.card-title {
+  font-size: 24px;
+  margin-block: 16px;
+}
+.flag-container {
+  height: 160px;
+  overflow: hidden;
+}
+.country-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-filter-container {
+  max-width: 1200px;
+  margin-inline: auto;
+  margin-top: 16px;
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.search-container {
+  display: flex;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.15);
+  max-width: 350px;
+  width: 100%;
+  border-radius: 4px;
+  padding-left: 24px;
+  align-items: center;
+  color: #999;
+  background-color: var(--elements-color);
+  color: var(--text-color);
+}
+
+.search-container input {
+  padding: 16px;
+  border: none;
+  outline: none;
+  width: 90%;
+  background-color: inherit;
+  color: inherit;
+}
+
+.filter-by-region {
+  width: 250px;
+  padding: 16px;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  outline: none;
+  border: none;
+  background-color: var(--elements-color);
+  color: var(--text-color);
+}
+
+.search-container input::placeholder {
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .countries-container {
+    justify-content: center;
+  }
+  .title {
+    font-size: 16px;
+  }
+  .header-content p {
+    font-size: 12px;
+  }
+  .search-filter-container {
+    flex-direction: column;
+  }
+}
